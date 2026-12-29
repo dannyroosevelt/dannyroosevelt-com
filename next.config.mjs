@@ -19,6 +19,17 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // /house is a separate Vercel project, shown here under this domain.
+  // It asks for its own password.
+  async rewrites() {
+    return [
+      { source: "/house", destination: "https://roosevelts.vercel.app/house" },
+      {
+        source: "/house/:path*",
+        destination: "https://roosevelts.vercel.app/house/:path*",
+      },
+    ];
+  },
   async headers() {
     return [
       {
